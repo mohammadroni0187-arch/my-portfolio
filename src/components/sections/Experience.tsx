@@ -1,6 +1,7 @@
 import { Briefcase, GraduationCap } from "lucide-react";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { Card } from "@/components/common/Card";
 import { Reveal } from "@/components/common/Reveal";
 
 type TimelineItem = {
@@ -11,10 +12,6 @@ type TimelineItem = {
   points: string[];
 };
 
-/**
- * TODO: Replace the entries below with your real experience & education
- * history — everything else on the page adapts automatically.
- */
 const timeline: TimelineItem[] = [
   {
     type: "experience",
@@ -27,7 +24,6 @@ const timeline: TimelineItem[] = [
       "Writing clean, reusable components and iterating on feedback until the UI feels right.",
     ],
   },
-  
   {
     type: "education",
     role: "Bachelor of Business Studies (BBS)",
@@ -48,55 +44,54 @@ const columns = [
 
 export function Experience() {
   return (
-    <Section id="experience" label="Experience and education" className="bg-slate-950">
+    <Section label="Experience and education">
       <SectionHeading
+        level="h1"
         align="center"
         eyebrow="My Journey"
         title="Experience & education"
         description="Where I have been learning and building — one project, one concept and one debug session at a time."
-        className="mb-14"
       />
 
-      {/* Two columns: experience on the left, education on the right */}
-      <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
+      <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
         {columns.map((column, columnIndex) => {
           const ColumnIcon = column.icon;
           const items = timeline.filter((item) => item.type === column.type);
 
           return (
             <Reveal key={column.type} delay={columnIndex * 120}>
-              <div className="mb-7 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-400">
+              <div className="mb-5 flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-[color-mix(in_srgb,var(--brand-blue)_12%,transparent)] text-brand-cyan">
                   <ColumnIcon size={21} aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-bold text-white">{column.title}</h3>
+                <h2 className="font-heading text-2xl font-bold text-ink">{column.title}</h2>
               </div>
 
-              <ol className="relative space-y-6 border-l border-white/10 pl-7">
+              <ol className="timeline space-y-5">
                 {items.map((item) => (
                   <li key={item.role} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-8 -left-[37px] h-3.5 w-3.5 rounded-full border-2 border-cyan-400 bg-slate-950 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
-                    />
+                    <span aria-hidden="true" className="timeline-dot" />
 
-                    <article className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-6 transition duration-300 hover:border-cyan-400/40 hover:shadow-[0_20px_60px_-24px_rgba(34,211,238,0.3)] sm:p-7">
-                      <span className="inline-block rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+                    <Card className="p-5 sm:p-6">
+                      <span className="inline-block rounded-full border border-line bg-[color-mix(in_srgb,var(--brand-blue)_12%,transparent)] px-3 py-1 text-xs font-semibold text-brand-cyan">
                         {item.period}
                       </span>
 
-                      <h4 className="mt-4 text-xl font-semibold text-white">{item.role}</h4>
-                      <p className="mt-1 text-sm font-medium text-cyan-400">{item.org}</p>
+                      <h3 className="mt-3 font-heading text-xl font-bold text-ink">{item.role}</h3>
+                      <p className="mt-1 text-sm font-semibold text-brand-cyan">{item.org}</p>
 
                       <ul className="mt-4 space-y-2.5">
                         {item.points.map((point) => (
-                          <li key={point} className="flex gap-3 text-[15px] leading-7 text-slate-400">
-                            <span aria-hidden="true" className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/60" />
+                          <li key={point} className="flex gap-3 text-[15px] leading-7 text-mute">
+                            <span
+                              aria-hidden="true"
+                              className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan/60"
+                            />
                             {point}
                           </li>
                         ))}
                       </ul>
-                    </article>
+                    </Card>
                   </li>
                 ))}
               </ol>

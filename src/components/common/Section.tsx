@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "cn";
 
 type SectionProps = {
-  /** Matches the id used by in-page nav links (e.g. `#about`). */
-  id: string;
+  id?: string;
   /** Accessible name announced for the section by screen readers. */
   label: string;
   children: ReactNode;
@@ -17,9 +16,9 @@ export function Section({ id, label, children, className, innerClassName }: Sect
     <section
       id={id}
       aria-label={label}
-      className={cn("relative px-6 py-20 sm:px-8 sm:py-24", className)}
+      className={cn("relative flex-1 px-5 py-12 sm:px-8 sm:py-16", className)}
     >
-      <div className={cn("mx-auto max-w-7xl", innerClassName)}>{children}</div>
+      <div className={cn("mx-auto w-full max-w-[1140px]", innerClassName)}>{children}</div>
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Thin gradient bar under the navbar that fills as the page is scrolled. */
+/** Thin gradient bar at the top of the viewport that fills as the page scrolls. */
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -35,10 +35,17 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]"
+    >
       <div
         ref={barRef}
-        className="h-full origin-left scale-x-0 bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400"
+        className="h-full origin-left scale-x-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, var(--brand-blue), var(--brand-violet), var(--brand-cyan))",
+        }}
       />
     </div>
   );

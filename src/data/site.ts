@@ -3,10 +3,10 @@ import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
 /**
  * Single source of truth for every personal link/detail used across the site.
- * Update these values once and the Hero, Contact, Footer and Navbar all update.
+ * Update these values once and the Navbar, Footer, Hero and Contact all update.
  */
 export const site = {
-  name: "MD. Roni",
+  name: "Md. Roni",
   image: "/Image.png",
   role: "Full-Stack Web Developer",
   location: "Bangladesh",
@@ -15,6 +15,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/md-roni-2034733a2/",
   /** Drop your real resume at `public/resume.pdf` — this link downloads it. */
   resumePath: "/resume.pdf",
+  resumeDownloadName: "Mohammad_Roni_Resume.pdf",
   education: {
     degree: "Bachelor of Business Studies (BBS)",
     institution: "Chengarchar Gov. Degree College",
@@ -36,12 +37,13 @@ export const socials: Social[] = [
 ];
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Resume", href: "/resume" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
-/** Every scroll-spy target on the page (the logo links to `#home`). */
-export const sectionIds = ["home", ...navLinks.map((link) => link.href.slice(1))];
+export type RouteHref = (typeof navLinks)[number]["href"];

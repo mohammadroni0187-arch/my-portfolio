@@ -12,10 +12,8 @@ type RevealProps = {
 
 /**
  * Scroll-reveal micro-interaction: fades/slides children into view once with
- * an IntersectionObserver, then disconnects. Users who prefer reduced motion
- * get an instant reveal (see the global override in `globals.css`), and the
- * content stays visible when JavaScript is disabled (see the <noscript> style
- * in `layout.tsx`).
+ * an IntersectionObserver, then disconnects. Content is only hidden after the
+ * inline head script adds `.js`, so it stays visible without JavaScript.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);

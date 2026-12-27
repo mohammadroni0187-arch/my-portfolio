@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { cn } from "cn";
-import { navLinks, sectionIds, site } from "@/data/site";
-import { useActiveSection } from "@/hooks/use-active-section";
+import { Menu, X } from "lucide-react";
+import { navLinks, site } from "@/data/site";
 import { ScrollProgress } from "@/components/common/ScrollProgress";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const activeSection = useActiveSection(sectionIds);
 
   // Close the mobile menu with Escape.
   useEffect(() => {
@@ -26,7 +26,7 @@ export function Navbar() {
 
   // Close the mobile menu when the viewport grows to desktop size.
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 900px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setIsOpen(false);
     };
@@ -35,40 +35,38 @@ export function Navbar() {
     return () => desktop.removeEventListener("change", onChange);
   }, []);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-slate-950/75 backdrop-blur-xl supports-[backdrop-filter]:bg-slate-950/60">
-      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-        {/* Logo */}
+    <header className="sticky top-3 z-50 px-3 sm:px-4">
+      <ScrollProgress />
+
+      <nav
+        aria-label="Main"
+        className="nav-shell mx-auto flex h-[60px] w-full max-w-[1140px] items-center gap-2 px-3 sm:px-4"
+      >
         <Link
-          href="#home"
+          href="/"
           onClick={() => setIsOpen(false)}
-          className="rounded-lg focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:outline-none"
+          className="flex shrink-0 items-center gap-1 font-heading text-base font-extrabold tracking-tight text-ink sm:text-lg"
         >
-          <span className="block text-2xl font-bold tracking-tight text-white">
-            {site.name}
-            <span className="text-cyan-400">.</span>
-          </span>
-          <span className="block text-[9px] font-medium tracking-[0.22em] text-slate-500 uppercase">
-            {site.role}
-          </span>
+          <span className="text-brand-cyan">&lt;/&gt;</span>
+          {site.name}
         </Link>
 
         {/* Desktop navigation */}
-        <ul className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 md:flex">
+        <ul className="mx-auto hidden items-center gap-0.5 min-[900px]:flex">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.slice(1);
+            const active = isActive(link.href);
 
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "block rounded-full px-4 py-2 text-sm transition-all duration-300 focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:outline-none",
-                    isActive
-                      ? "bg-cyan-400/10 text-cyan-300"
-                      : "text-slate-300 hover:bg-white/[0.08] hover:text-cyan-300",
-                  )}
+                  data-active={active}
+                  aria-current={active ? "page" : undefined}
+                  className="nav-link"
                 >
                   {link.label}
                 </Link>
@@ -77,68 +75,50 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Contact CTA */}
-        <Link
-          href="#contact"
-          className="hidden items-center gap-2 rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition duration-300 hover:bg-cyan-300 hover:shadow-[0_0_24px_rgba(34,211,238,0.25)] focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus-visible:outline-none sm:flex"
-        >
-          Let&apos;s Talk
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        <div className="ml-auto flex items-center gap-2 min-[900px]:ml-0">
+          <ThemeToggle />
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((open) => !open)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          className="rounded-xl border border-white/10 p-2.5 text-white transition hover:border-cyan-400/50 hover:text-cyan-300 focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:outline-none md:hidden"
-        >
-          {isOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-        </button>
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            className="icon-btn menu-toggle"
+          >
+            {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile navigation */}
       <div
         id="mobile-menu"
         hidden={!isOpen}
-        className="overflow-hidden border-t border-white/[0.08] bg-slate-950/95 px-5 py-5 md:hidden"
+        className="nav-shell absolute top-[70px] right-3 left-3 mx-auto max-w-[1140px] px-4 py-4 min-[900px]:hidden"
+        style={{ background: "color-mix(in srgb, var(--bg) 94%, transparent)" }}
       >
-        <ul className="mx-auto flex max-w-7xl flex-col gap-1">
+        <ul className="flex flex-col gap-1">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.slice(1);
+            const active = isActive(link.href);
 
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "block rounded-xl px-4 py-3 text-sm transition",
-                    isActive ? "bg-cyan-400/10 text-cyan-300" : "text-slate-300 hover:bg-white/[0.05] hover:text-cyan-300",
-                  )}
+                  data-active={active}
+                  aria-current={active ? "page" : undefined}
+                  className="mobile-link"
                 >
                   {link.label}
                 </Link>
               </li>
             );
           })}
-
-          <li className="mt-3">
-            <Link
-              href="#contact"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
-            >
-              Let&apos;s Talk
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </li>
         </ul>
       </div>
-      <ScrollProgress />
     </header>
   );
 }

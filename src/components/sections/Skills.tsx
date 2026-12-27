@@ -1,4 +1,4 @@
-import { Code2, Database, Palette, Wrench } from "lucide-react";
+import { Code2, Database, Monitor, Server, ShieldCheck, Wrench } from "lucide-react";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Card } from "@/components/common/Card";
@@ -6,73 +6,73 @@ import { Reveal } from "@/components/common/Reveal";
 
 const skillGroups = [
   {
-    title: "Frontend Development",
-    blurb: "Interfaces that are fast, accessible and easy to maintain.",
+    title: "Languages",
+    blurb: "The languages I write every day.",
     icon: Code2,
-    skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js"],
+    skills: ["JavaScript", "TypeScript", "HTML5", "CSS3"],
   },
   {
-    title: "Styling & UI",
-    blurb: "Responsive, consistent design systems.",
-    icon: Palette,
-    skills: ["Tailwind CSS", "Responsive Design", "DaisyUI"],
+    title: "Frontend",
+    blurb: "Fast, accessible and easy-to-maintain interfaces.",
+    icon: Monitor,
+    skills: ["React", "Next.js", "Tailwind CSS", "DaisyUI", "shadcn/ui", "Responsive Design"],
   },
   {
-    title: "Backend & Database",
-    blurb: "APIs and data models that power the product.",
+    title: "Backend",
+    blurb: "APIs that power the product.",
+    icon: Server,
+    skills: ["Node.js", "Express.js", "REST API"],
+  },
+  {
+    title: "Database",
+    blurb: "Data models and storage.",
     icon: Database,
-    skills: ["Node.js", "Express.js", "MongoDB", "REST API"],
+    skills: ["MongoDB"],
   },
   {
-    title: "Tools & Workflow",
+    title: "Authentication",
+    blurb: "Sessions, roles and protected routes.",
+    icon: ShieldCheck,
+    skills: ["Better Auth", "JWT"],
+  },
+  {
+    title: "Tools and platforms",
     blurb: "Shipping code with a reliable workflow.",
     icon: Wrench,
-    skills: ["Git", "GitHub", "VS Code", "Vercel", "Netlify"],
+    skills: ["Git", "GitHub", "VS Code", "npm", "Postman", "Vercel", "Netlify"],
   },
 ];
 
 export function Skills() {
   return (
-    <Section id="skills" label="Skills" className="border-y border-white/[0.06] bg-slate-900/40">
+    <Section label="Skills">
       <SectionHeading
-        align="center"
+        level="h1"
         eyebrow="My Skills"
-        title="Technologies I work with"
+        title="Tech stack"
         description="Tools and technologies I use to build responsive, modern and user-friendly web applications."
-        className="mb-14"
       />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, index) => {
           const Icon = group.icon;
 
           return (
-            <Reveal key={group.title} delay={(index % 2) * 100} className="h-full">
+            <Reveal key={group.title} delay={(index % 3) * 90} className="h-full">
               <Card className="h-full">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-6 right-7 text-5xl leading-none font-black text-white/[0.04] select-none"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div className="mb-6 flex items-center gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-400 transition duration-300 group-hover:bg-cyan-400 group-hover:text-slate-950">
-                    <Icon size={24} aria-hidden="true" />
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-[color-mix(in_srgb,var(--brand-blue)_12%,transparent)] text-brand-cyan">
+                    <Icon size={21} aria-hidden="true" />
                   </div>
-
                   <div>
-                    <h3 className="text-xl font-semibold text-white">{group.title}</h3>
-                    <p className="mt-0.5 text-sm text-slate-500">{group.blurb}</p>
+                    <h2 className="font-heading text-lg font-bold text-ink">{group.title}</h2>
+                    <p className="text-sm text-mute">{group.blurb}</p>
                   </div>
                 </div>
 
-                <ul className="flex flex-wrap gap-2.5">
+                <ul className="mt-5 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-200"
-                    >
+                    <li key={skill} className="tag">
                       {skill}
                     </li>
                   ))}

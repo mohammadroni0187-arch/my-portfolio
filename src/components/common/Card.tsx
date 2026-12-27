@@ -1,16 +1,25 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import type { ComponentProps, PointerEvent } from "react";
 import { cn } from "cn";
 
 /**
- * The glass card used across every section so hover behaviour stays consistent.
+ * The glass card used across the site. A pointer-follow highlight is driven
+ * by the `--x` / `--y` custom properties consumed in `globals.css`.
  */
-export function Card({ className, ...props }: ComponentProps<"article">) {
+export function Card({ className, onPointerMove, ...props }: ComponentProps<"article">) {
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    onPointerMove?.(event);
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  }
+
   return (
     <article
-      className={cn(
-        "group relative rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-[0_20px_60px_-24px_rgba(34,211,238,0.3)] sm:p-8",
-        className,
-      )}
+      className={cn("card p-6 sm:p-7", className)}
+      onPointerMove={handlePointerMove}
       {...props}
     />
   );
