@@ -13,8 +13,8 @@ export const site = {
   email: "mohammadroni0187@gmail.com",
   github: "https://github.com/mohammadroni0187-arch",
   linkedin: "https://www.linkedin.com/in/md-roni-2034733a2/",
-  /** Drop your real resume at `public/resume.pdf` — this link downloads it. */
-  resumePath: "/resume.pdf",
+  /** Resume stored in `public/`; used for both viewing and downloading. */
+  resumePath: "/Full_Stack_Web_Developer.pdf",
   resumeDownloadName: "Mohammad_Roni_Resume.pdf",
   education: {
     degree: "Bachelor of Business Studies (BBS)",

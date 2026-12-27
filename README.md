@@ -109,7 +109,7 @@ src/
 ## Editing Your Content
 
 - **Personal details** (name, role, location, email, GitHub, LinkedIn, resume): edit [`src/data/site.ts`](src/data/site.ts). Every section picks the changes up automatically.
-- **Resume:** drop your file at `public/resume.pdf` — the Hero and Contact buttons download it.
+- **Resume:** the file lives at `public/Full_Stack_Web_Developer.pdf`; update `resumePath` in `src/data/site.ts` if you replace it.
 - **Profile image:** replace `public/Image.png`.
 - **Hero stats and availability badge:** edit the `stats` array and badge text at the top of `src/components/sections/Hero.tsx`.
 - **Projects, skills, experience:** edit the data arrays at the top of the corresponding file in `src/components/sections/`. A project can include an optional `source` URL; without it, the Source Code button links to your GitHub profile.
