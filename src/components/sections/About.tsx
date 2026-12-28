@@ -1,80 +1,38 @@
 import Link from "next/link";
-import { Code2, GraduationCap, Layers, Mail, MapPin, Rocket, Target } from "lucide-react";
 import {
-  SiExpress,
-  SiGit,
-  SiGithub,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiReact,
-} from "react-icons/si";
-import { site } from "@/data/site";
+  aboutFacts,
+  aboutGoal,
+  aboutHeading,
+  aboutHighlights,
+  aboutStack,
+} from "@/data/about";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Card } from "@/components/common/Card";
 import { Reveal } from "@/components/common/Reveal";
-
-const highlights = [
-  {
-    icon: Code2,
-    title: "Clean Development",
-    description:
-      "Building reusable components and maintainable code with modern web technologies.",
-  },
-  {
-    icon: Rocket,
-    title: "Real Projects",
-    description:
-      "Learning through practical projects, debugging and solving real-world problems.",
-  },
-  {
-    icon: Target,
-    title: "Continuous Growth",
-    description:
-      "Improving my development skills through consistent practice and learning.",
-  },
-];
-
-const stack = [
-  { label: "Frontend", icons: [SiReact, SiNextdotjs] },
-  { label: "Backend", icons: [SiNodedotjs, SiExpress] },
-  { label: "Database", icons: [SiMongodb] },
-  { label: "Tools", icons: [SiGit, SiGithub] },
-];
-
-const facts = [
-  { icon: MapPin, label: "Based in", value: site.location },
-  { icon: Layers, label: "Focus", value: "Full-stack web development" },
-  { icon: GraduationCap, label: "Education", value: site.education.degree },
-  { icon: Mail, label: "Email", value: site.email },
-];
 
 export function About() {
   return (
     <Section label="About me">
       <SectionHeading
         level="h1"
-        eyebrow="About Me"
+        eyebrow={aboutHeading.eyebrow}
         title={
           <>
-            Turning ideas into <span className="grad">real products</span>
+            {aboutHeading.titleLead}{" "}
+            <span className="grad">{aboutHeading.titleHighlight}</span>
           </>
         }
-        description="I'm a web developer focused on building modern, responsive and user-friendly web applications. I work with React, Next.js and TypeScript, and I enjoy learning by building projects and solving development challenges."
+        description={aboutHeading.description}
       />
 
       <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Reveal>
           <Card className="h-full">
             <h2 className="font-heading text-[clamp(1.5rem,3vw,2.1rem)] font-extrabold tracking-[-0.02em] text-ink">
-              My goal
+              {aboutGoal.title}
             </h2>
-            <p className="mt-4 leading-8 text-mute">
-              My goal is to become a stronger developer by improving my problem-solving skills,
-              writing maintainable code and creating useful digital experiences. I moved from a
-              BBS degree into web development and keep improving through consistent practice.
-            </p>
+            <p className="mt-4 leading-8 text-mute">{aboutGoal.description}</p>
 
             <div className="mt-6">
               <Link href="/experience" className="btn">
@@ -88,7 +46,7 @@ export function About() {
           <Card className="h-full">
             <h2 className="font-heading text-xl font-bold text-ink">What I work with</h2>
             <div className="mt-5 grid grid-cols-2 gap-3">
-              {stack.map((item) => (
+              {aboutStack.map((item) => (
                 <div
                   key={item.label}
                   className="rounded-2xl border border-line px-3 py-5 text-center text-sm font-bold text-ink"
@@ -107,7 +65,7 @@ export function About() {
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {highlights.map((item, index) => {
+        {aboutHighlights.map((item, index) => {
           const Icon = item.icon;
 
           return (
@@ -126,7 +84,7 @@ export function About() {
 
       <Reveal>
         <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((fact) => {
+          {aboutFacts.map((fact) => {
             const Icon = fact.icon;
 
             return (

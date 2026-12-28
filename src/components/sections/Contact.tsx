@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Download, Send } from "lucide-react";
 import { cn } from "cn";
 import { site, socials } from "@/data/site";
+import { contactHeading } from "@/data/contact";
 import { Section } from "@/components/common/Section";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
@@ -59,13 +60,14 @@ export function Contact() {
         <Reveal className="min-w-0">
           <SectionHeading
             level="h1"
-            eyebrow="Get In Touch"
+            eyebrow={contactHeading.eyebrow}
             title={
               <>
-                Let&apos;s build something <span className="grad">great together.</span>
+                {contactHeading.titleLead}{" "}
+                <span className="grad">{contactHeading.titleHighlight}</span>
               </>
             }
-            description="I'm open to frontend development opportunities, freelance projects and collaborations. Feel free to reach out if you'd like to work together."
+            description={contactHeading.description}
           />
 
           <ul className="mt-8 space-y-3">
