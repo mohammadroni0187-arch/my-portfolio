@@ -83,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${sora.variable} ${manrope.variable} ${geistMono.variable} h-full antialiased`}
     >
