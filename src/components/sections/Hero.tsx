@@ -119,7 +119,7 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-[1140px] flex-1 grid-cols-1 items-center gap-6 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-4">
         {/* Copy */}
-        <div className="min-w-0">
+        <div className="order-2 min-w-0 lg:order-1">
           <Reveal>
             <p className="mb-4">
               <span className="hello">👋 Hello, I&apos;m</span>
@@ -142,7 +142,7 @@ export function Hero() {
               from the interface to the database.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="hero-actions mt-6">
               <Link href="/projects" className="btn btn-primary">
                 View Projects
               </Link>
@@ -164,7 +164,7 @@ export function Hero() {
         </div>
 
         {/* Photo with glow ring and floating tech icons */}
-        <Reveal delay={150} className="mx-auto w-full max-w-[390px]">
+        <Reveal delay={150} className="order-1 mx-auto w-full max-w-[390px] lg:order-2">
           <div className="photo-frame">
             <Image
               src={site.image}

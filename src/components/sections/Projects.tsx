@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { cn } from "cn";
 import { site } from "@/data/site";
@@ -19,6 +20,8 @@ type Project = {
   demo: string;
   sources: SourceLink[];
   color: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 const featuredProjects: Project[] = [
@@ -33,13 +36,27 @@ const featuredProjects: Project[] = [
       "Seller application and approval, plus product management",
       "Stripe payments and Gemini AI recommendations",
     ],
-    technologies: ["Stripe", "Gemini AI"],
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+      "Cloudinary",
+    ],
     demo: "https://pixelmart-client-iota.vercel.app/",
     sources: [
       { label: "Frontend Code", href: "https://github.com/mohammadroni0187-arch/pixelmart-client" },
       { label: "Backend Code", href: "https://github.com/mohammadroni0187-arch/pixelmart-server" },
     ],
     color: "#7b5cff",
+    image: "/projects/pixelmart.png",
+    imageAlt:
+      "PixelMart homepage showing the digital product marketplace hero, search bar and featured products",
   },
   {
     number: "02",
@@ -69,6 +86,9 @@ const featuredProjects: Project[] = [
       { label: "GitHub Code", href: "https://github.com/mohammadroni0187-arch/mentorlagbe-client" },
     ],
     color: "#1598ff",
+    image: "/projects/mentorlagbe.png",
+    imageAlt:
+      "MentorLagbe homepage showing the tutor search bar and an approved HSC Physics tuition listing",
   },
   {
     number: "03",
@@ -87,6 +107,9 @@ const featuredProjects: Project[] = [
       { label: "GitHub Code", href: "https://github.com/mohammadroni0187-arch/bazer-dor-web-site" },
     ],
     color: "#17b978",
+    image: "/projects/bazar-dor.png",
+    imageAlt:
+      "Bazar-Dor homepage showing daily market prices, category navigation and price trend cards",
   },
 ];
 
@@ -195,10 +218,22 @@ export function Projects() {
                 className={cn(index % 2 === 1 && "lg:order-2")}
                 style={{ "--c": project.color } as CSSProperties}
               >
-                <div className="shot" aria-hidden="true">
-                  <p className="shot-title">{project.title}</p>
-                  <p className="shot-cat">{project.category}</p>
-                </div>
+                {project.image ? (
+                  <div className="shot shot-photo">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ?? `${project.title} project preview`}
+                      fill
+                      sizes="(min-width: 1024px) 540px, (min-width: 640px) 90vw, 92vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="shot" aria-hidden="true">
+                    <p className="shot-title">{project.title}</p>
+                    <p className="shot-cat">{project.category}</p>
+                  </div>
+                )}
               </div>
 
               <div style={{ "--c": project.color } as CSSProperties}>
